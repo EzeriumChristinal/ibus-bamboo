@@ -41,13 +41,22 @@ func loadEmojiOne(dataFile string) (*TrieNode, error) {
 	if err != nil {
 		return nil, err
 	}
-	json.Unmarshal(data, &c)
+	if err := json.Unmarshal(data, &c); err != nil && len(c) == 0 {
+		return nil, err
+	}
 	for k, v := range c {
 		var codePointStr string
+		var valid = true
 		for _, codePoint := range strings.Split(k, "-") {
-			if code, err := strconv.ParseInt(codePoint, 16, 32); err == nil {
-				codePointStr += string(rune(code))
+			code, err := strconv.ParseInt(codePoint, 16, 32)
+			if err != nil {
+				valid = false
+				break
 			}
+			codePointStr += string(rune(code))
+		}
+		if !valid {
+			continue
 		}
 		for _, ascii := range v.ASCII {
 			InsertTrie(trie, ascii, codePointStr)
@@ -69,14 +78,14 @@ func NewEmojiEngine() *EmojiEngine {
 }
 
 func (be *EmojiEngine) MatchString(s string) bool {
-	var lookup = FindPrefix(emojiTrie, s)
+	var lookup = FindPrefix(currentEmojiTrie(), s)
 	return lookup != nil
 }
 
 func (be *EmojiEngine) Filter(s string) []string {
 	var codePoints []string
 	var keys []string
-	var lookup = FindPrefix(emojiTrie, s)
+	var lookup = FindPrefix(currentEmojiTrie(), s)
 	for key := range lookup {
 		keys = append(keys, key)
 	}
