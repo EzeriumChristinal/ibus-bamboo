@@ -5,8 +5,8 @@ Read this before touching the tree. Say less, know more: short replies, no narra
 ## Repo
 
 - ibus-bamboo: IBus Vietnamese input engine. Go + cgo (X11/Xtst) + a GTK3 UI package.
-- Upstream is BambooEngine/ibus-bamboo; `origin` here is the fork. Never push upstream; open cross-repo PRs from `audit/*` branches.
-- Fork `master` carries fork-only files (README.md, this file). Feature work goes on stacked `audit/*` branches, one topic each.
+- Upstream is BambooEngine/ibus-bamboo; `origin` here is the fork. Never push upstream; open cross-repo PRs from short-lived topic branches when needed.
+- Fork `master` carries fork-only files (README.md, this file). Fork stays single-branch (`master`); branch only for an upstream PR, then merge back & delete.
 - Worktree state you did not create is intentional until told otherwise. Never `git add -A`; stage explicit paths, and never commit a deletion you did not make.
 
 ## Build and test in this sandbox

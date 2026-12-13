@@ -3,7 +3,7 @@
 [![GitHub release](https://img.shields.io/github/release/BambooEngine/ibus-bamboo.svg)](https://github.com/BambooEngine/ibus-bamboo/releases/latest)
 [![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](https://opensource.org/licenses/GPL-3.0)
 
-Fork of [BambooEngine/ibus-bamboo](https://github.com/BambooEngine/ibus-bamboo) carrying correctness & memory-safety fixes, one topic per branch, each with regression test.
+Fork of [BambooEngine/ibus-bamboo](https://github.com/BambooEngine/ibus-bamboo) carrying correctness & memory-safety fixes, fixes merged on `master`, each with regression test.
 
 > Tiếng Việt ở phần dưới: [Phần tiếng Việt](#phần-tiếng-việt)
 
@@ -148,22 +148,22 @@ Check [common issues wiki](https://github.com/BambooEngine/ibus-bamboo/wiki/C%C3
 
 Fork-specific bugs: open issue on [this fork](https://github.com/EzeriumChristinal/ibus-bamboo/issues).
 
-## Audit fork: patch stack
+## Audit fork: what changed
 
-Ten branches stacked in merge order. Each branch contains every branch below it. Tip: `audit/round-3`.
+All fixes sit on `master`. Ten topics, each with regression test. Upstream PRs [#611](https://github.com/BambooEngine/ibus-bamboo/pull/611)–[#615](https://github.com/BambooEngine/ibus-bamboo/pull/615) & [#621](https://github.com/BambooEngine/ibus-bamboo/pull/621)–[#625](https://github.com/BambooEngine/ibus-bamboo/pull/625) proposed stack to BambooEngine; fork cleanup closed PRs & kept merged result here.
 
-| # | Branch | Fix | Upstream PR |
-|---|--------|-----|-------------|
-| 1 | `audit/focus-lifecycle` | Commit or drop composition buffer on focus change, reset & disable | [#611](https://github.com/BambooEngine/ibus-bamboo/pull/611) |
-| 2 | `audit/engine-queue` | Per-engine key queue & serialized engine state | [#612](https://github.com/BambooEngine/ibus-bamboo/pull/612) |
-| 3 | `audit/load-robustness` | Load emoji trie & spelling dictionary without races; finish engine setup in constructor | [#613](https://github.com/BambooEngine/ibus-bamboo/pull/613) |
-| 4 | `audit/dbus-integration` | Keep shared session-bus connection open across focus events | [#614](https://github.com/BambooEngine/ibus-bamboo/pull/614) |
-| 5 | `audit/x11-memsafety` | Fix NULL derefs, leaks & unbounded copies in X11 bindings | [#615](https://github.com/BambooEngine/ibus-bamboo/pull/615) |
-| 6 | `audit/reentrant-lock` | Lookup-table navigation re-locked engine mutex & hung engine on arrow keys | [#621](https://github.com/BambooEngine/ibus-bamboo/pull/621) |
-| 7 | `audit/queue-accounting` | Keep pending-key counter in sync when batch commit drains queue | [#622](https://github.com/BambooEngine/ibus-bamboo/pull/622) |
-| 8 | `audit/emoji-cursor` | Report emoji preedit cursor in characters, not UTF-8 bytes | [#623](https://github.com/BambooEngine/ibus-bamboo/pull/623) |
-| 9 | `audit/prop-order` | Emit input-method property list in stable order | [#624](https://github.com/BambooEngine/ibus-bamboo/pull/624) |
-| 10 | `audit/round-3` | Hex input commits decoded rune; config nil-map crash & XDG path; macro empty-value & case bug; emoji loader partial-load; UI save/panic/leak fixes; Makefile quote | [#625](https://github.com/BambooEngine/ibus-bamboo/pull/625) |
+| # | Fix |
+|---|-----|
+| 1 | Commit or drop composition buffer on focus change, reset & disable |
+| 2 | Per-engine key queue & serialized engine state |
+| 3 | Load emoji trie & spelling dictionary without races; finish engine setup in constructor |
+| 4 | Keep shared session-bus connection open across focus events |
+| 5 | Fix NULL derefs, leaks & unbounded copies in X11 bindings |
+| 6 | Lookup-table navigation re-locked engine mutex & hung engine on arrow keys |
+| 7 | Keep pending-key counter in sync when batch commit drains queue |
+| 8 | Report emoji preedit cursor in characters, not UTF-8 bytes |
+| 9 | Emit input-method property list in stable order |
+| 10 | Hex input commits decoded rune; config nil-map crash & XDG path; macro empty-value & case bug; emoji loader partial-load; UI save/panic/leak fixes; Makefile quote |
 
 Every commit passes gates on its own:
 
@@ -172,7 +172,7 @@ gofmt -l .
 go vet -mod=vendor ./...
 go test -mod=vendor ./...
 go test -race -mod=vendor ./...
-go build -mod=vendor ./...   # also builds cgo X11 & GTK3 packages
+go build -mod=vendor ./...
 ```
 
 `-mod=vendor` matters: `go.mod` declares `go 1.13`, so Go >= 1.14 ignores `vendor/` unless flag present. `fake_engine.go` records preedit cursor positions, enabling emoji & lock fixes to be tested instead of assumed.
@@ -248,22 +248,22 @@ Kiểu gõ (method: Telex, VNI, ...) khác chế độ gõ (mode). Mode gồm 1 
 
 Lỗi riêng của fork: mở issue tại [fork này](https://github.com/EzeriumChristinal/ibus-bamboo/issues).
 
-### Fork audit: patch stack
+### Fork audit: thay đổi chính
 
-Mười branch xếp chồng theo thứ tự merge. Mỗi branch chứa mọi branch phía dưới. Đỉnh stack: `audit/round-3`.
+Mọi fix nằm trên `master`. Mười chủ đề, mỗi chủ đề có test regression. PR upstream [#611](https://github.com/BambooEngine/ibus-bamboo/pull/611)–[#615](https://github.com/BambooEngine/ibus-bamboo/pull/615) & [#621](https://github.com/BambooEngine/ibus-bamboo/pull/621)–[#625](https://github.com/BambooEngine/ibus-bamboo/pull/625) đề xuất stack lên BambooEngine; dọn branch đóng PR, bản hợp nhất giữ tại fork này.
 
-| # | Branch | Fix | PR upstream |
-|---|--------|-----|-------------|
-| 1 | `audit/focus-lifecycle` | Commit hoặc bỏ composition buffer khi đổi focus, reset & disable | [#611](https://github.com/BambooEngine/ibus-bamboo/pull/611) |
-| 2 | `audit/engine-queue` | Hàng đợi phím riêng cho từng engine & serialize trạng thái engine | [#612](https://github.com/BambooEngine/ibus-bamboo/pull/612) |
-| 3 | `audit/load-robustness` | Load emoji trie & từ điển chính tả không race; hoàn tất setup engine trong constructor | [#613](https://github.com/BambooEngine/ibus-bamboo/pull/613) |
-| 4 | `audit/dbus-integration` | Giữ kết nối session-bus chung mở qua các lần đổi focus | [#614](https://github.com/BambooEngine/ibus-bamboo/pull/614) |
-| 5 | `audit/x11-memsafety` | Sửa NULL deref, rò rỉ & copy không giới hạn trong X11 binding | [#615](https://github.com/BambooEngine/ibus-bamboo/pull/615) |
-| 6 | `audit/reentrant-lock` | Điều hướng bảng tra khóa lại mutex engine gây treo khi nhấn phím mũi tên | [#621](https://github.com/BambooEngine/ibus-bamboo/pull/621) |
-| 7 | `audit/queue-accounting` | Đồng bộ bộ đếm phím chờ khi batch commit rút sạch hàng đợi | [#622](https://github.com/BambooEngine/ibus-bamboo/pull/622) |
-| 8 | `audit/emoji-cursor` | Báo vị trí con trỏ preedit emoji bằng ký tự, không bằng byte UTF-8 | [#623](https://github.com/BambooEngine/ibus-bamboo/pull/623) |
-| 9 | `audit/prop-order` | Xuất danh sách property kiểu gõ theo thứ tự ổn định | [#624](https://github.com/BambooEngine/ibus-bamboo/pull/624) |
-| 10 | `audit/round-3` | Hex commit ký tự đã giải mã; crash nil-map config & đường dẫn XDG; macro giá trị rỗng & hoa/thường; emoji load từng phần; sửa save/panic/leak UI; dấu nháy Makefile | [#625](https://github.com/BambooEngine/ibus-bamboo/pull/625) |
+| # | Fix |
+|---|-----|
+| 1 | Commit hoặc bỏ composition buffer khi đổi focus, reset & disable |
+| 2 | Hàng đợi phím riêng cho từng engine & serialize trạng thái engine |
+| 3 | Load emoji trie & từ điển chính tả không race; hoàn tất setup engine trong constructor |
+| 4 | Giữ kết nối session-bus chung mở qua các lần đổi focus |
+| 5 | Sửa NULL deref, rò rỉ & copy không giới hạn trong X11 binding |
+| 6 | Điều hướng bảng tra khóa lại mutex engine gây treo khi nhấn phím mũi tên |
+| 7 | Đồng bộ bộ đếm phím chờ khi batch commit rút sạch hàng đợi |
+| 8 | Báo vị trí con trỏ preedit emoji bằng ký tự, không bằng byte UTF-8 |
+| 9 | Xuất danh sách property kiểu gõ theo thứ tự ổn định |
+| 10 | Hex commit ký tự đã giải mã; crash nil-map config & đường dẫn XDG; macro giá trị rỗng & hoa/thường; emoji load từng phần; sửa save/panic/leak UI; dấu nháy Makefile |
 
 Mỗi commit tự qua đủ gate:
 
